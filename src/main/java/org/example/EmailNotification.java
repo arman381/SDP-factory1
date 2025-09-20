@@ -1,14 +1,17 @@
 package org.example;
 
-public class EmailNotification implements Notification {
+public class EmailNotification {
     private String email;
 
     public EmailNotification(String email) {
         this.email = email;
     }
 
-    @Override
     public void send(String message) {
-        System.out.println("📧 Email to " + email + ": " + message);
+        System.out.println("Email to " + email + ": " + message);
+    }
+
+    public String getType() {
+        return "EMAIL";
     }
 }

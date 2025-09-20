@@ -1,14 +1,17 @@
 package org.example;
 
-public class SMSNotification implements Notification {
-    private String phone;
+public class SMSNotification {
+    private String phoneNumber;
 
-    public SMSNotification(String phone) {
-        this.phone = phone;
+    public SMSNotification(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
-    @Override
     public void send(String message) {
-        System.out.println("📱 SMS to " + phone + ": " + message);
+        System.out.println("SMS to " + phoneNumber + ": " + message);
+    }
+
+    public String getType() {
+        return "SMS";
     }
 }

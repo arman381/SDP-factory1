@@ -2,13 +2,14 @@ package org.example;
 
 public class NotificationFactory {
 
-    public static Notification create(String type, String address) {
-        if (type.equalsIgnoreCase("EMAIL")) {
-            return new EmailNotification(address);
-        } else if (type.equalsIgnoreCase("SMS")) {
-            return new SMSNotification(address);
-        } else {
-            throw new RuntimeException("Unknown type: " + type);
+    public static Object createNotification(String type, String recipient) {
+        switch (type.toUpperCase()) {
+            case "EMAIL":
+                return new EmailNotification(recipient);
+            case "SMS":
+                return new SMSNotification(recipient);
+            default:
+                throw new IllegalArgumentException("Unknown notification type: " + type);
         }
     }
 }
